@@ -1,0 +1,29 @@
+\begin{table}[!t]
+\centering
+\caption{Out-of-sample forecasting accuracy of FPCA+VAR and FAE+VAR under the linear and nonlinear amplitude--phase simulation benchmarks. Entries report the mean relMSE across 100 simulation replications, with standard deviations in parentheses; the smaller mean in each pair is in bold (both when they agree to four decimals). Forecasting errors are evaluated over the five held-out curves.}
+\label{tab:sim_fae_fpca2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multirow{2}{*}{Scenario} & \multirow{2}{*}{$B$} & \multicolumn{2}{c}{$K=3$} & \multicolumn{2}{c}{$K=5$} & \multicolumn{2}{c}{$K=7$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+& & FPCA & FAE & FPCA & FAE & FPCA & FAE \\
+\midrule
+\multirow{5}{*}{Linear} & $8$ & \textbf{0.6561 (0.7615)} & 0.6584 (0.7502) & \textbf{0.5661 (0.7400)} & 0.5736 (0.7644) & \textbf{0.5655 (0.7384)} & 0.5742 (0.7667) \\
+ & $10$ & \textbf{0.6266 (0.7882)} & 0.6312 (0.8035) & \textbf{0.5213 (0.7005)} & 0.5252 (0.7276) & \textbf{0.5216 (0.7110)} & 0.5282 (0.7385) \\
+ & $12$ & \textbf{0.6096 (0.8084)} & 0.6139 (0.8301) & \textbf{0.4978 (0.6871)} & 0.5004 (0.7035) & \textbf{0.5007 (0.7028)} & 0.5041 (0.7253) \\
+ & $14$ & \textbf{0.6105 (0.8055)} & 0.6151 (0.8208) & \textbf{0.4991 (0.6831)} & 0.5017 (0.7098) & \textbf{0.5026 (0.6996)} & 0.5029 (0.7077) \\
+ & $16$ & \textbf{0.6096 (0.8073)} & 0.6116 (0.8162) & 0.4981 (0.6911) & \textbf{0.4969 (0.6890)} & 0.5026 (0.7076) & \textbf{0.5008 (0.7121)} \\
+\midrule
+\multirow{5}{*}{Nonlinear} & $8$ & 0.1558 (0.1386) & \textbf{0.0674 (0.0871)} & 0.0790 (0.0859) & \textbf{0.0696 (0.0838)} & \textbf{0.0642 (0.0819)} & 0.0666 (0.0816) \\
+ & $10$ & 0.1514 (0.1462) & \textbf{0.0531 (0.0968)} & 0.0700 (0.0917) & \textbf{0.0531 (0.0804)} & 0.0532 (0.0815) & \textbf{0.0522 (0.0834)} \\
+ & $12$ & 0.1515 (0.1469) & \textbf{0.0534 (0.0980)} & 0.0710 (0.0916) & \textbf{0.0538 (0.0874)} & 0.0528 (0.0811) & \textbf{0.0516 (0.0839)} \\
+ & $14$ & 0.1513 (0.1470) & \textbf{0.0534 (0.0996)} & 0.0706 (0.0917) & \textbf{0.0510 (0.0869)} & 0.0525 (0.0809) & \textbf{0.0507 (0.0836)} \\
+ & $16$ & 0.1513 (0.1471) & \textbf{0.0495 (0.0904)} & 0.0706 (0.0917) & \textbf{0.0489 (0.0800)} & 0.0525 (0.0809) & \textbf{0.0512 (0.0863)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

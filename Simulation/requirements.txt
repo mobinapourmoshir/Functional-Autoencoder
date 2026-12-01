@@ -1,0 +1,9 @@
+# tested with Python 3.9.21 (CPU only)
+ipykernel==6.31.0
+matplotlib==3.9.4
+nbconvert==7.17.2
+nbformat==5.10.4
+numpy==2.0.2
+pandas==2.3.3
+torch==2.8.0
+jupyter

@@ -1,0 +1,29 @@
+\begin{table}[!t]
+\centering
+\caption{Reconstruction accuracy of FPCA and FAE under the linear and nonlinear amplitude--phase simulation benchmarks. Entries report the mean relMSE across 100 simulation replications, with standard deviations in parentheses; the smaller mean in each pair is in bold (both when they agree to four decimals).}
+\label{tab:sim_fae_fpca}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multirow{2}{*}{Scenario} & \multirow{2}{*}{$B$} & \multicolumn{2}{c}{$K=3$} & \multicolumn{2}{c}{$K=5$} & \multicolumn{2}{c}{$K=7$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+& & FPCA & FAE & FPCA & FAE & FPCA & FAE \\
+\midrule
+\multirow{5}{*}{Linear} & $8$ & \textbf{0.1156 (0.0731)} & 0.1160 (0.0734) & \textbf{0.1039 (0.0698)} & 0.1044 (0.0701) & \textbf{0.1063 (0.0701)} & 0.1065 (0.0705) \\
+ & $10$ & \textbf{0.0489 (0.0305)} & 0.0490 (0.0305) & \textbf{0.0350 (0.0233)} & 0.0353 (0.0234) & \textbf{0.0375 (0.0241)} & 0.0376 (0.0242) \\
+ & $12$ & \textbf{0.0216 (0.0192)} & \textbf{0.0216 (0.0191)} & \textbf{0.0064 (0.0056)} & 0.0065 (0.0057) & 0.0090 (0.0079) & \textbf{0.0089 (0.0080)} \\
+ & $14$ & \textbf{0.0232 (0.0194)} & 0.0233 (0.0194) & \textbf{0.0081 (0.0059)} & 0.0082 (0.0059) & 0.0109 (0.0082) & \textbf{0.0107 (0.0082)} \\
+ & $16$ & 0.0221 (0.0193) & \textbf{0.0220 (0.0192)} & \textbf{0.0069 (0.0057)} & 0.0070 (0.0057) & 0.0098 (0.0082) & \textbf{0.0095 (0.0080)} \\
+\midrule
+\multirow{5}{*}{Nonlinear} & $8$ & 0.0932 (0.0187) & \textbf{0.0205 (0.0037)} & 0.0281 (0.0047) & \textbf{0.0197 (0.0033)} & 0.0213 (0.0032) & \textbf{0.0212 (0.0032)} \\
+ & $10$ & 0.0906 (0.0194) & \textbf{0.0071 (0.0008)} & 0.0202 (0.0044) & \textbf{0.0086 (0.0009)} & 0.0101 (0.0009) & \textbf{0.0091 (0.0008)} \\
+ & $12$ & 0.0902 (0.0195) & \textbf{0.0041 (0.0004)} & 0.0193 (0.0046) & \textbf{0.0055 (0.0006)} & 0.0084 (0.0010) & \textbf{0.0069 (0.0006)} \\
+ & $14$ & 0.0901 (0.0195) & \textbf{0.0038 (0.0004)} & 0.0192 (0.0046) & \textbf{0.0051 (0.0006)} & 0.0082 (0.0010) & \textbf{0.0065 (0.0006)} \\
+ & $16$ & 0.0901 (0.0195) & \textbf{0.0036 (0.0004)} & 0.0192 (0.0046) & \textbf{0.0051 (0.0005)} & 0.0082 (0.0010) & \textbf{0.0065 (0.0007)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
