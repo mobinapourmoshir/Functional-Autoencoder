@@ -1,0 +1,4 @@
+sim_results/
+tuning/
+__pycache__/
+.ipynb_checkpoints/

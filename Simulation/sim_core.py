@@ -334,6 +334,33 @@ def evaluate_cell(datasets, K, B, fae_cfg, L=5):
     return rows
 
 
+def oracle_forecast(cfg: SimCfg, L: int=5, n_mc: int=2000, seed: int=0):
+    # E(clean curve at T+l | true latent state (and trend) at the forecast origin)
+    T0 = cfg.T - L
+    if cfg.map_mode != 'nonlinear':
+        Z, A, M = _linear_parts(cfg)
+        h, out = (Z[T0 - 1], [])
+        for _ in range(L):
+            h = A @ h
+            out.append(h @ M)
+        return np.array(out)
+    Z = _latent_nonlinear(cfg)
+    A = _latent_A(cfg)
+    det = np.linspace(-1, 1, cfg.T)
+    xi0 = trend_path(cfg)[T0 - 1] - det[T0 - 1] if cfg.trend_mode == 'det+ar1' else 0.0
+    rng = np.random.default_rng(seed)
+    z = np.repeat(Z[T0 - 1][None], n_mc, 0)
+    xi = np.full(n_mc, xi0)
+    out = []
+    for h in range(L):
+        t = T0 + h
+        z = _latent_step(z, t, A, rng.normal(size=z.shape) * cfg.Sigma_scale, cfg)
+        if cfg.trend_mode == 'det+ar1':
+            xi = cfg.trend_rho * xi + cfg.trend_sd * np.sqrt(1 - cfg.trend_rho ** 2) * rng.normal(size=n_mc)
+        out.append(_decoder_nonlinear(z, cfg, tr=det[t] + xi).mean(0))
+    return np.array(out)
+
+
 def floors(Xc_tr, u, K, B):
     # basis floor R_beta and in-sample linear floor R_KB of the clean training curves
     V = np.var(Xc_tr)

@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
 
 FPCA_COLORS = {3: '#F5C9A6', 5: '#E0773A', 7: '#9C4317'}
@@ -35,7 +36,7 @@ def _plain(y):
     return f"{y:.{dec}f}"
 
 
-def paper_figure(results, K_grid, B_grid, path, label="relMSE"):
+def paper_figure(results, K_grid, B_grid, path, label="relMSE", oracle_med=None):
     # 2 x 2 panels, log y axis labelled 0.001, 0.01, 0.1, 1 (no tick above 1), same y range in each row, no gap between columns
     plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm"})
     fig, axes = plt.subplots(2, 2, figsize=(10.4, 6.6), sharex=True)
@@ -45,6 +46,8 @@ def paper_figure(results, K_grid, B_grid, path, label="relMSE"):
             _panel(axes[r, c], results[s], metric, K_grid, B_grid)
         lo = min(a.get_ylim()[0] for a in axes[r])
         hi = max(a.get_ylim()[1] for a in axes[r])
+        if metric == "fore" and oracle_med is not None:
+            lo = min(lo, 0.7 * min(oracle_med.values()))
         ticks = [10.0 ** e for e in range(-8, 1) if lo <= 10.0 ** e <= hi]
         for c, s in enumerate(["linear", "nonlinear"]):
             a = axes[r, c]
@@ -61,11 +64,16 @@ def paper_figure(results, K_grid, B_grid, path, label="relMSE"):
                 a.tick_params(axis="y", left=False, labelleft=False)
             if r == 1:
                 a.set_xlabel("Basis dimension $B$")
+                if oracle_med is not None:
+                    a.axhline(oracle_med[s], color="#444444", ls=(0, (5, 3)), lw=1.0, zorder=5)
     handles = []
     for K in K_grid:
         handles += [Patch(facecolor=FPCA_COLORS[K], edgecolor="#333333", label=f"FPCA, $K={K}$"),
                     Patch(facecolor=FAE_COLORS[K], edgecolor="#333333", label=f"FAE, $K={K}$")]
-    fig.legend(handles=handles, loc="lower center", ncol=len(K_grid), frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=10)
+    if oracle_med is not None:
+        handles.append(Line2D([], [], color="#444444", ls=(0, (5, 3)), lw=1.0, label="oracle forecast (median)"))
+    fig.legend(handles=handles, loc="lower center", ncol=len(K_grid) + (oracle_med is not None), frameon=False,
+               bbox_to_anchor=(0.5, 0.0), fontsize=10)
     fig.subplots_adjust(left=0.08, right=0.99, top=0.95, bottom=0.17, wspace=0.0, hspace=0.25)
     fig.savefig(path + ".pdf", bbox_inches="tight")
     fig.savefig(path + ".png", dpi=200, bbox_inches="tight")
